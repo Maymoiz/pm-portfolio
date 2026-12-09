@@ -8,7 +8,7 @@ export const profile = {
   title: 'Project Manager',
   tagline:
     'I turn complex goals into delivered results: on scope, on budget and with teams that want to work together again.',
-  location: 'City, Country',
+  location: 'Pretoria, South Africa',
   email: 'zii3ncube@gmail.com',
   phone: '+27 83 408 7853',
   linkedin: 'https://www.linkedin.com/in/your-profile',
