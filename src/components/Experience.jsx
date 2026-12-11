@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import SectionHeading from './SectionHeading.jsx'
-import GlassCard from './GlassCard.jsx'
 import { experience } from '../data/portfolio.js'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -20,11 +19,7 @@ export default function Experience() {
   const now = new Date()
   const nowYear = now.getFullYear() + now.getMonth() / 12
 
-  const roles = experience.map((r) => ({
-    ...r,
-    s: toYear(r.start),
-    e: r.end ? toYear(r.end) : nowYear,
-  }))
+  const roles = experience.map((r) => ({ ...r, s: toYear(r.start), e: r.end ? toYear(r.end) : nowYear }))
 
   const first = Math.floor(Math.min(...roles.map((r) => r.s)))
   const last = Math.ceil(Math.max(...roles.map((r) => r.e)))
@@ -37,19 +32,19 @@ export default function Experience() {
   const selected = roles[active]
 
   return (
-    <section id="experience" className="section container" aria-labelledby="exp-title">
+    <section id="experience" className="featured-section page-container" aria-label="Experience">
       <SectionHeading
-        id="exp-title"
-        title="Experience"
-        intro="My career laid out as a project schedule. Select a bar to see what I delivered in that role."
+        eyebrow="EXPERIENCE"
+        title="A career laid out as a schedule."
+        intro="Each bar is a role on the timeline. Select one to see what I delivered."
       />
 
-      <GlassCard className="gantt">
-        <div className="gantt__row gantt__row--axis" aria-hidden="true">
+      <div className="gantt reveal">
+        <div className="gantt-row gantt-row--axis" aria-hidden="true">
           <span />
-          <span className="gantt__track gantt__track--axis">
+          <span className="gantt-track gantt-track--axis">
             {ticks.map((y) => (
-              <span key={y} className="gantt__tick" style={{ left: pos(y) }}>{y}</span>
+              <span key={y} className="gantt-tick" style={{ left: pos(y) }}>{y}</span>
             ))}
           </span>
         </div>
@@ -58,40 +53,38 @@ export default function Experience() {
           <button
             key={r.role + r.start}
             type="button"
-            className={`gantt__row gantt__row--role${i === active ? ' is-active' : ''}`}
+            className={`gantt-row gantt-row--role${i === active ? ' is-active' : ''}`}
             aria-pressed={i === active}
             onClick={() => setActive(i)}
           >
-            <span className="gantt__label">{r.role}</span>
-            <span className="gantt__track">
+            <span className="gantt-label">{r.role}</span>
+            <span className="gantt-track">
               {ticks.map((y) => (
-                <span key={y} className="gantt__grid" style={{ left: pos(y) }} />
+                <span key={y} className="gantt-grid" style={{ left: pos(y) }} />
               ))}
-              <span
-                className="gantt__bar"
-                style={{ left: pos(r.s), width: `calc(${pos(r.e)} - ${pos(r.s)})` }}
-              >
-                {!r.end && <span className="gantt__now">Present</span>}
+              <span className="gantt-bar" style={{ left: pos(r.s), width: `calc(${pos(r.e)} - ${pos(r.s)})` }}>
+                {!r.end && <span className="gantt-now">PRESENT</span>}
               </span>
             </span>
           </button>
         ))}
-      </GlassCard>
+      </div>
 
-      <GlassCard className="role" aria-live="polite">
-        <div className="role__head">
-          <h3>{selected.role}</h3>
-          <p>
-            {selected.company} · {label(selected.start)} to {selected.end ? label(selected.end) : 'present'}
-          </p>
+      <div className="role reveal" aria-live="polite">
+        <div className="project-top">
+          <span>{selected.company}</span>
+          <span className="project-category">
+            {label(selected.start)} – {selected.end ? label(selected.end) : 'PRESENT'}
+          </span>
         </div>
-        <p className="role__summary">{selected.summary}</p>
-        <ul className="role__list">
+        <h3>{selected.role}</h3>
+        <p className="role-summary">{selected.summary}</p>
+        <ul className="role-list">
           {selected.highlights.map((h) => (
             <li key={h}>{h}</li>
           ))}
         </ul>
-      </GlassCard>
+      </div>
     </section>
   )
 }

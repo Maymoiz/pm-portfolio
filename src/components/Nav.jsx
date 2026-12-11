@@ -1,23 +1,34 @@
 import { profile } from '../data/portfolio.js'
 
+export const SECTION_IDS = ['about', 'experience', 'projects', 'process', 'skills', 'education', 'contact']
+
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
 ]
 
-export default function Nav() {
+const initials = (name) =>
+  name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('')
+
+export default function Nav({ active }) {
   return (
-    <nav className="nav glass" aria-label="Main">
-      <a className="nav__brand" href="#top">{profile.name}</a>
-      <ul className="nav__links">
+    <header className="navbar">
+      <a href="#top" className="brand" aria-label={`${profile.name}, back to top`}>
+        {initials(profile.name)}<span>.</span>
+      </a>
+
+      <nav className="nav-links" aria-label="Main">
         {links.map((l) => (
-          <li key={l.href}><a href={l.href}>{l.label}</a></li>
+          <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'nav-link active' : 'nav-link'}>
+            {l.label}
+          </a>
         ))}
-      </ul>
-      <a className="btn btn--gold btn--small" href="#contact">Contact me</a>
-    </nav>
+      </nav>
+
+      <a href="#contact" className="nav-contact">Let’s talk ↗</a>
+    </header>
   )
 }

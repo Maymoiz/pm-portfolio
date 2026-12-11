@@ -1,7 +1,8 @@
-export default function SectionHeading({ id, title, intro }) {
+export default function SectionHeading({ eyebrow, title, intro }) {
   return (
     <div className="section-heading">
-      <h2 id={id}>{title}</h2>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
       {intro && <p>{intro}</p>}
     </div>
   )

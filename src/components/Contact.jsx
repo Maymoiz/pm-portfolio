@@ -1,24 +1,33 @@
-import SectionHeading from './SectionHeading.jsx'
-import GlassCard from './GlassCard.jsx'
+import { ArrowRight, External, Mail, Phone, Linkedin, Pin } from './Icons.jsx'
 import { profile } from '../data/portfolio.js'
+import { closing } from '../data/extras.js'
 
 export default function Contact() {
   return (
-    <section id="contact" className="section container" aria-labelledby="contact-title">
-      <GlassCard className="contact">
-        <SectionHeading
-          id="contact-title"
-          title="Let’s talk about your next project"
-          intro="I am open to project and program management opportunities and to conversations about delivery."
-        />
-        <ul className="contact__list">
-          <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><span>Phone</span><a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></li>
-          <li><span>LinkedIn</span><a href={profile.linkedin} target="_blank" rel="noreferrer">View profile</a></li>
-          <li><span>Location</span><p>{profile.location}</p></li>
-        </ul>
-        <a className="btn btn--gold" href={`mailto:${profile.email}`}>Send an email</a>
-      </GlassCard>
+    <section id="contact" className="closing-section" aria-label="Contact">
+      <div className="page-container closing-inner">
+        <span className="eyebrow">{closing.eyebrow}</span>
+        <h2>{closing.title}</h2>
+
+        <div className="contact-links">
+          <a href={`mailto:${profile.email}`}>
+            <Mail width={18} height={18} /> {profile.email}
+          </a>
+          <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>
+            <Phone width={18} height={18} /> {profile.phone}
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <Linkedin width={18} height={18} /> LinkedIn <External width={15} height={15} />
+          </a>
+          <span className="contact-item">
+            <Pin width={18} height={18} /> {profile.location}
+          </span>
+        </div>
+
+        <a href={`mailto:${profile.email}`} className="button button-light">
+          Start a conversation <ArrowRight width={17} height={17} />
+        </a>
+      </div>
     </section>
   )
 }
