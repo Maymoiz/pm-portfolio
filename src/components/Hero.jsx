@@ -2,6 +2,7 @@ import Terminal from './Terminal.jsx'
 import { ArrowRight, ArrowDown } from './Icons.jsx'
 import { profile, currentStudy } from '../data/portfolio.js'
 import { hero } from '../data/extras.js'
+import { gmailCompose } from '../utils/gmail.js'
 
 const initials = (name) =>
   name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('')
@@ -40,7 +41,7 @@ export default function Hero() {
 
         <div className="social-links">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href={`mailto:${profile.email}`}>Email ↗</a>
+          <a href={gmailCompose(profile.email)} target="_blank" rel="noopener noreferrer">Email ↗</a>
           <a href="#about">About me →</a>
         </div>
       </div>

@@ -11,7 +11,6 @@ export const profile = {
   location: 'Pretoria, South Africa',
   email: 'zii3ncube@gmail.com',
   phone: '+27 83 408 7853',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
   photo: '/images/nn.jpeg',
 }
 
