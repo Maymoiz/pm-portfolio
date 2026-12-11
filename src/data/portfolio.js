@@ -3,6 +3,9 @@
 
 // ─────────────────────────────────────────────────────────────
 
+import portrait from '../assets/portrait.jpg'
+
+
 export const profile = {
   name: 'Nozipho Ncube',
   title: 'Project Manager',
@@ -11,7 +14,7 @@ export const profile = {
   location: 'Pretoria, South Africa',
   email: 'zii3ncube@gmail.com',
   phone: '+27 83 408 7853',
-  photo: '/nn.jpeg',
+  photo: portrait,
 }
 
 export const currentStudy = {
