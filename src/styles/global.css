@@ -13,15 +13,15 @@
   --gold: #ffc21a;
   --gold-strong: #f0a800;
   --gold-light: #ffe07a;
-  --navy: #050d26;
-  --navy-blue: #1a3f94;
-  --line: rgba(255, 255, 255, 0.12);
+  --navy: #000000;
+  --navy-blue: #ffffff;
+  --line: rgba(255, 255, 255, 0.14);
 
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-hover: rgba(255, 255, 255, 0.09);
-  --glass-strong: rgba(6, 14, 38, 0.62);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --glass-strong: rgba(10, 10, 10, 0.6);
   --blur: blur(18px) saturate(150%);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
 
   --display: "Space Grotesk", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -53,9 +53,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
 }
 .bg__orb { position: absolute; border-radius: 50%; filter: blur(90px); }
-.bg__orb--gold { width: 42vw; height: 42vw; top: -14vw; left: -8vw; background: var(--gold); opacity: 0.28; }
-.bg__orb--blue { width: 50vw; height: 50vw; top: 22%; right: -16vw; background: var(--navy-blue); opacity: 0.6; }
-.bg__orb--white { width: 22vw; height: 22vw; top: 60%; left: 6%; background: #fff; opacity: 0.08; }
+.bg__orb--gold { width: 42vw; height: 42vw; top: -14vw; left: -8vw; background: var(--gold); opacity: 0.32; }
+.bg__orb--blue { width: 46vw; height: 46vw; top: 22%; right: -16vw; background: var(--navy-blue); opacity: 0.1; }
+.bg__orb--white { width: 24vw; height: 24vw; top: 58%; left: 4%; background: #fff; opacity: 0.12; }
 .bg__orb--gold-low { width: 40vw; height: 40vw; bottom: -20vw; left: 36%; background: var(--gold-strong); opacity: 0.2; }
 
 /* ── Glass surfaces ── */
@@ -70,7 +70,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navbar, .floating-label, .expertise-card, .project-card, .skill-card, .edu-card,
   .gantt, .role, .contact-links a, .contact-item, .nav-contact, .button-secondary {
-    background: rgba(10, 24, 58, 0.94);
+    background: rgba(18, 18, 18, 0.94);
   }
 }
 

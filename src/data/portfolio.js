@@ -12,8 +12,7 @@ export const profile = {
   email: 'zii3ncube@gmail.com',
   phone: '+27 83 408 7853',
   linkedin: 'https://www.linkedin.com/in/your-profile',
-  // Put a photo in /public (e.g. /public/photo.jpg) and set photo: './photo.jpg'
-  photo: null,
+  photo: './public/nn.jpeg',
 }
 
 export const currentStudy = {
