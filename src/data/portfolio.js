@@ -3,7 +3,7 @@
 
 // ─────────────────────────────────────────────────────────────
 
-import portrait from '../assets/portrait.jpg'
+import portrait from '../assets/portrait.jpeg'
 
 
 export const profile = {
