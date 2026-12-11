@@ -12,7 +12,7 @@ export const profile = {
   email: 'zii3ncube@gmail.com',
   phone: '+27 83 408 7853',
   linkedin: 'https://www.linkedin.com/in/your-profile',
-  photo: './public/nn.jpeg',
+  photo: '/images/nn.jpeg',
 }
 
 export const currentStudy = {
